@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Movie Booking Pro</title>
+<link rel="icon" type="image/png" href="images/website logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">Movie Booking Pro</div>
+
+<nav>
+<a onclick="scrollToSection('phimSection')">Phim</a>
+<a onclick="scrollToSection('detailSection')">Trailer</a>
+<a onclick="scrollToSection('bookingSection')">Đặt vé</a>
+</nav>
+</header>
+
+
+<!-- BANNER -->
+<div class="banner">
+<div class="banner-overlay">
+<h1>Đặt vé phim online</h1>
+<p>Trải nghiệm điện ảnh đỉnh cao</p>
+<button class="btn-book"
+onclick="scrollToSection('phimSection')">
+Đặt vé ngay
+</button>
+</div>
+</div>
+
+
+<!-- PHIM -->
+<section id="phimSection">
+    <h2>Phim đang chiếu</h2>
+
+    <div class="filter-container">
+        <input type="text" id="searchInput" placeholder="Tìm tên phim..." onkeyup="filterMovies()">
+        <select id="genreFilter" onchange="filterMovies()">
+            <option value="all">Tất cả thể loại</option>
+            <option value="Hành Động, Hồi hộp, Tâm Lý">Hành Động, Hồi hộp, Tâm Lý</option>
+            <option value="Khoa Học Viễn Tưởng, Phiêu Lưu">Khoa Học Viễn Tưởng, Phiêu Lưu</option>
+            <option value="Hoạt Hình,Gia đình, Hài, Phiêu Lưu">Hoạt Hình,Gia đình, Hài, Phiêu Lưu</option>
+            <option value="Bí ẩn, Kinh Dị">Bí ẩn, Kinh Dị</option>
+            <option value=" Gia đình, Hài, Tình cảm"> Gia đình, Hài, Tình cảm</option>
+        </select>
+    </div>
+
+    <div class="movie-slider-container" style="position: relative;">
+        <button class="nav-btn prev" onclick="moveSlider(-1, 'movieList')">❮</button>
+        <div id="movieList" class="movie-grid"></div>
+        <button class="nav-btn next" onclick="moveSlider(1, 'movieList')">❯</button>
+    </div>
+    
+    </section>
+
+<section id="upcomingSection">
+    <h2>Phim sắp chiếu</h2>
+
+    <div class="filter-container">
+        <input type="text" id="searchInputUpcoming" placeholder="Tìm phim sắp chiếu..." onkeyup="filterUpcomingMovies()">
+        <select id="genreFilterUpcoming" onchange="filterUpcomingMovies()">
+            <option value="all">Tất cả thể loại</option>
+            <option value="Hành Động, Hồi hộp, Tâm Lý">Hành Động, Hồi hộp, Tâm Lý</option>
+            <option value="Khoa Học Viễn Tưởng, Phiêu Lưu">Khoa Học Viễn Tưởng, Phiêu Lưu</option>
+            <option value="Hoạt Hình,Gia đình, Hài, Phiêu Lưu">Hoạt Hình,Gia đình, Hài, Phiêu Lưu</option>
+            <option value="Bí ẩn, Kinh Dị">Bí ẩn, Kinh Dị</option>
+            <option value=" Gia đình, Hài, Tình cảm"> Gia đình, Hài, Tình cảm</option>
+        </select>
+    </div>
+
+    <div class="movie-slider-container" style="position: relative;">
+        <button class="nav-btn prev" onclick="moveSlider(-1, 'upcomingList')">❮</button>
+        <div id="upcomingList" class="movie-grid"></div> 
+        <button class="nav-btn next" onclick="moveSlider(1, 'upcomingList')">❯</button>
+    </div>
+</section>
+
+<!-- TRAILER -->
+<section id="detailSection">
+    <h2 id="movieTitle"></h2>
+    <iframe id="trailer" 
+            src="" 
+            allowfullscreen 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            style="border: none;">
+    </iframe>
+</section>
+
+
+<!-- BOOKING -->
+<section id="bookingSection" class="hidden">
+
+<h2>Đặt vé</h2>
+
+<div class="booking-layout">
+
+<div class="area-box">
+<h3>Khu vực</h3>
+<ul id="areaList"></ul>
+</div>
+
+<div class="cinema-box">
+<h3>Rạp & Suất chiếu</h3>
+<div id="cinemaList"></div>
+</div>
+
+</div>
+
+
+<h3>Chọn ghế</h3>
+
+<div class="screen-container">
+<div class="screen-text">MÀN HÌNH</div>
+<div class="screen-bar"></div>
+</div>
+
+<div id="seats" class="seats-grid"></div>
+
+<div class="booking-summary">
+<div class="legend">
+<div><span class="seat normal"></span> Ghế thường (90k)</div>
+<div><span class="seat vip"></span> Ghế VIP (120k)</div>
+<div><span class="seat selected"></span> Ghế bạn chọn</div>
+</div>
+
+
+<p>Ghế đã chọn: <span id="seatList"></span></p>
+<p>Tổng tiền: <span id="total">0</span> VND</p>
+</div>
+
+<div class="payment-box">
+
+<h3>Thanh toán</h3>
+
+<button class="btn-book" onclick="confirmBooking()">
+Xác nhận đặt vé
+</button>
+
+<!--CHON NGAY-->
+<div class="date-selector">
+    <h3>Chọn ngày</h3>
+    <div id="dateList" class="date-grid"></div>
+</div>
+
+<p id="message"></p>
+
+</div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+<!--dark more and light mode-->
+<button class="theme-switch" onclick="toggleTheme()" id="themeBtn">
+    ☀️ Chế độ sáng
+</button>
+</body>
+</html>

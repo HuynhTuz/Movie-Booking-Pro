@@ -1,0 +1,731 @@
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#141e30,#243b55);
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:black;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.logo{
+color:#ff00cc;
+font-weight:bold;
+}
+
+nav a{
+margin:10px;
+cursor:pointer;
+}
+
+nav a:hover{
+color:#ff00cc;
+}
+
+
+/* BANNER */
+
+.banner{
+height:350px;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("images/movie\ tickets.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* Căn giữa nội dung bên trong banner */
+.banner-overlay {
+    text-align: center;      /* Căn giữa văn bản */
+    display: flex;           /* Sử dụng Flexbox */
+    flex-direction: column;  /* Sắp xếp các phần tử theo hàng dọc */
+    align-items: center;     /* Căn giữa các phần tử theo chiều ngang */
+    justify-content: center; /* Căn giữa các phần tử theo chiều dọc */
+    width: 100%;             /* Đảm bảo chiếm hết chiều rộng banner */
+}
+
+/* Đảm bảo các thẻ con không bị lệch */
+.banner-overlay h1, 
+.banner-overlay p {
+    margin: 10px 0;         /* Tạo khoảng cách trên dưới cho thoáng */
+    color: #ffffff !important; /* Giữ màu trắng như bạn đã yêu cầu trước đó */
+}
+
+.banner-overlay .btn-book {
+    margin-top: 15px;       /* Tạo khoảng cách giữa chữ và nút */
+}
+
+
+/* MOVIES */
+
+/* Container chứa danh sách phim */
+.movie-grid {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    
+    /* Cho phép cuộn ngang */
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    
+    /* Hiệu ứng snap: tự động dừng đúng vị trí thẻ phim khi cuộn */
+    scroll-snap-type: x mandatory;
+    
+    /* Ẩn thanh cuộn mặc định để trông đẹp hơn */
+    scrollbar-width: none; /* Firefox */
+}
+
+.movie-grid::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+}
+
+/* Thẻ phim đơn lẻ */
+.movie {
+    background: #1c1c1c;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 0, 204, 0.3);
+    
+    /* Cố định chiều rộng để tạo thanh trượt */
+    min-width: 220px; 
+    
+    /* Vị trí dừng của snap */
+    scroll-snap-align: start;
+    
+    transition: transform 0.3s ease;
+}
+
+.movie:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff00cc;
+}
+
+.movie img {
+    width: 100%; /* Để ảnh tự co dãn theo thẻ movie */
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* menu chi tiết phim */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+.filter-container input, .filter-container select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--box-bg);
+    color: var(--text-color);
+    transition: 0.3s;
+    outline: none;
+}
+
+.filter-container input {
+    width: 300px;
+}
+
+.filter-container input:focus {
+    border-color: #ff00cc;
+    box-shadow: 0 0 5px #ff00cc;
+}
+
+/* BUTTON */
+
+.btn-book{
+padding:10px 20px;
+background:linear-gradient(45deg,#ff00cc,#ff5be1);
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+
+/* TRAILER */
+
+#detailSection{
+padding:20px;
+text-align:center;
+}
+
+#trailer{
+width:700px;
+height:400px;
+border-radius:12px;
+margin-top:20px;
+}
+
+
+/* BOOKING */
+
+.booking-layout{
+display:flex;
+gap:40px;
+padding:20px;
+}
+
+.area-box li{
+padding:10px;
+background:#1c1c1c;
+margin:5px;
+cursor:pointer;
+border-radius:8px;
+}
+
+.area-box li:hover{
+background:#ff00cc;
+}
+
+.cinema-box button{
+margin:5px;
+padding:8px;
+background:#333;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.cinema-box button:hover{
+background:#ff00cc;
+}
+
+
+/* SCREEN */
+
+.screen-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin:20px;
+}
+
+.screen-text{
+margin-bottom:8px;
+font-weight:bold;
+}
+
+.screen-bar{
+width:600px;
+height:20px;
+background:linear-gradient(to right,#ff00cc,#fff,#ff00cc);
+border-radius:50px;
+box-shadow:0 0 20px #ff00cc;
+}
+
+
+/* SEATS */
+
+.seats-grid{
+display:grid;
+grid-template-columns:repeat(12,40px);
+gap:10px;
+justify-content:center;
+}
+
+.seat{
+width:35px;
+height:35px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:6px;
+cursor:pointer;
+}
+
+.normal{
+background:#d8c4ff;
+color:black;
+}
+
+.vip{
+background:#ffc4c4;
+color:black;
+}
+
+.selected{
+background:#ff00cc !important;
+}
+
+
+/* PAYMENT */
+
+.payment-box{
+text-align:center;
+margin-top:20px;
+}
+
+.payment-box input{
+display:block;
+margin:10px auto;
+padding:10px;
+width:300px;
+border-radius:6px;
+border:none;
+}
+
+.hidden{
+display:none;
+}
+
+
+
+/* Chọn ngày */
+.date-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    justify-content: center;
+}
+
+.date-item {
+    padding: 10px;
+    background: #1c1c1c;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 80px;
+    text-align: center;
+    border: 1px solid #333;
+    transition: 0.3s; /* Thêm hiệu ứng mượt khi chọn */
+}
+.date-item.weekend.active {
+    border-color: #ff00cc; 
+    color: white;
+    border-color: #ff00cc;
+}
+
+.date-item.active {
+    background: #ff00cc;
+    border-color: #ff00cc;
+    box-shadow: 0 0 10px #ff00cc; /* Thêm hiệu ứng phát sáng cho đẹp */
+}
+
+/* Ghế đã được đặt */
+.seat.occupied {
+    background: #444 !important;
+    color: #777;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Responsive cho sơ đồ ghế */
+@media (max-width: 600px) {
+    .seats-grid {
+        grid-template-columns: repeat(8, 30px); /* Thu nhỏ số cột trên mobile */
+        gap: 5px;
+    }
+    .seat {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+    }
+    .screen-bar {
+        width: 100%;
+    }
+}
+
+
+
+/* Bố cục chia hai cột trái-phải */
+.booking-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr; /* Cột khu vực cố định 250px, còn lại cho rạp */
+    gap: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+}
+
+/* Danh sách khu vực (bên trái) */
+#areaList {
+    list-style: none;
+    padding: 0;
+}
+
+#areaList li {
+    padding: 12px 20px;
+    margin-bottom: 8px;
+    background: #1c1c1c;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-left: 4px solid transparent;
+}
+
+/* Hiệu ứng khi khu vực được chọn */
+#areaList li.active-area {
+    background: #ff00cc;
+    color: white;
+    border-left: 4px solid #fff;
+    font-weight: bold;
+}
+
+/* Danh sách rạp & suất chiếu (bên phải) */
+.cinema-box {
+    padding-left: 20px;
+    border-left: 1px solid #444;
+}
+
+.cinema-item {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #333;
+}
+
+.time-btn {
+    margin: 5px;
+    padding: 8px 15px;
+    background: #333;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Hiệu ứng khi suất chiếu được chọn */
+.time-btn.active-time {
+    background: #ff00cc;
+    border-color: #ff00cc;
+}
+
+
+
+
+/* Container chính chứa cả chú thích và thông tin tiền */
+.booking-summary {
+    display: flex;
+    justify-content: space-around; /* Cách đều các khối theo chiều ngang */
+    align-items: center;
+    margin-top: 30px; /* Tạo khoảng cách xích xuống dưới so với sơ đồ ghế */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+/* Sắp xếp các mục chú thích (Legend) nằm ngang hoặc dọc tùy ý */
+.legend {
+    display: flex;
+    gap: 20px; /* Khoảng cách giữa các loại ghế */
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Căn chỉnh phần hiển thị giá tiền */
+.info-checkout {
+    text-align: left;
+    border-left: 2px solid #444;
+    padding-left: 30px;
+}
+
+.info-checkout p {
+    margin: 5px 0;
+    font-size: 1.1rem;
+}
+
+#total {
+    color: #ff00cc;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
+    .booking-summary {
+        flex-direction: column; /* Chuyển thành hàng dọc trên màn hình nhỏ */
+        gap: 20px;
+    }
+    .legend {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .info-checkout {
+        border-left: none;
+        border-top: 1px solid #444;
+        padding-left: 0;
+        padding-top: 15px;
+        text-align: center;
+    }
+}
+
+/* dark more and light mode */
+/* Mặc định là Dark Mode (Sắc xanh đen hiện tại) */
+:root {
+    --bg-color: linear-gradient(135deg, #141e30, #243b55);
+    --text-color: #ffffff;
+    --box-bg: #1c1c1c;
+    --nav-bg: #000000;
+    --border-color: #333333;
+}
+
+/* Bộ màu cho Light Mode */
+[data-theme="light"] {
+    --bg-color: #f4f7f6;
+    --text-color: #1a1a1a;       /* Đổi thành màu gần đen cho tiêu đề phim */
+    --text-muted: #555555;      /* Màu xám đậm cho phần thể loại (Hành động) */
+    --box-bg: #ffffff;
+    --nav-bg: #eeeeee;
+    --border-color: #dddddd;
+}
+/* Áp dụng màu cho phần thể loại phim */
+[data-theme="light"] .movie p {
+    color: var(--text-muted) !important;
+}
+
+/* Đảm bảo tiêu đề phim (h3) dùng đúng màu tương phản */
+[data-theme="light"] .movie h3 {
+    color: var(--text-color);
+}
+
+[data-theme="light"] h2 {
+    color: #1a1a1a; /* Buộc tiêu đề section phải là màu tối khi ở Light Mode */
+}
+
+[data-theme="light"] .btn-book {
+    box-shadow: 0 4px 10px rgba(255, 0, 204, 0.2);
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: var(--bg-color); /* Sử dụng biến */
+    color: var(--text-color);   /* Sử dụng biến */
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Cập nhật các thành phần sử dụng biến màu */
+.navbar { background: var(--nav-bg); }
+.movie, .area-box li, .date-item { 
+    background: var(--box-bg); 
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+/* Nút chuyển đổi (Toggle Button) */
+.theme-switch {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff00cc;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+/* Nút điều hướng phim */
+.nav-btn {
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    background: rgba(255, 0, 204, 0.5);
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 5px;
+}
+
+.nav-btn:hover { background: #ff00cc; }
+.prev { left: 5px; }
+.next { right: 5px; }
+
+
+/* Tùy chỉnh nút điều hướng */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 0, 204, 0.7); /* Màu hồng trong suốt */
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 20px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: #ff00cc;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: -10px; } /* Đẩy nhẹ ra ngoài lề trái */
+.next { right: -10px; } /* Đẩy nhẹ ra ngoài lề phải */
+
+/* Đảm bảo movie-grid có thuộc tính cuộn mượt */
+.movie-grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Ẩn thanh cuộn trên Firefox */
+    padding: 10px 5px;
+}
+
+.movie-grid::-webkit-scrollbar {
+    display: none; /* Ẩn thanh cuộn trên Chrome/Safari */
+}
+
+/* Container bao bọc phải có position relative */
+.movie-slider-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 0, 204, 0.6); /* Hồng trong suốt */
+    color: white;
+    border: none;
+    width: 40px;
+    height: 60px; /* Dáng thuôn dài thường hợp với phần rìa hơn */
+    cursor: pointer;
+    z-index: 100; /* Đảm bảo luôn nằm trên ảnh phim */
+    transition: 0.3s;
+    
+}
+
+.nav-btn:hover {
+    background: rgba(255, 0, 204, 0.9);
+    width: 45px; /* Phóng nhẹ khi hover */
+}
+
+/* Nút TRÁI: Nằm sát mép trái */
+.prev { 
+    left: 0; 
+    border-radius: 0 5px 5px 0; /* Bo góc bên phải */
+}
+
+/* Nút PHẢI: Nằm sát mép phải */
+.next { 
+    right: 0; 
+    border-radius: 5px 0 0 5px; /* Bo góc bên trái */
+}
+
+/* Đảm bảo danh sách phim có padding để không bị nút che mất một phần nhỏ của phim đầu/cuối */
+.movie-grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 40px; /* Padding trái phải bằng chiều rộng nút */
+    scrollbar-width: none;
+}
+
+/*success.html*/
+.success-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.success-card {
+    background: rgba(28, 28, 28, 0.95);
+    max-width: 500px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 0, 204, 0.4);
+    border: 1px solid rgba(255, 0, 204, 0.2);
+} 
+
+.check-icon {
+    font-size: 60px;
+    color: #00ff88;
+    margin-bottom: 15px;
+}
+
+.movie-info-box {
+    display: flex;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.movie-info-box img {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #ff00cc;
+}
+
+.movie-text h3 {
+    margin: 0 0 10px 0;
+    color: #ff00cc;
+}
+
+.movie-text p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.movie-text b {
+    color: #fff;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-home {
+    text-decoration: none;
+    padding: 12px;
+    background: linear-gradient(45deg, #ff00cc, #ff5be1);
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-home:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff00cc;
+}    

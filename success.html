@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Vé Thành Công | Movie Booking Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/website logo.png">
+</head>
+<body>
+
+<div class="success-wrapper">
+    <div class="success-card">
+        <div class="check-icon">✔</div>
+        <h1 style="margin: 0;">ĐẶT VÉ THÀNH CÔNG!</h1>
+        <p style="color: #aaa;">Cảm ơn bạn đã tin tưởng Movie Booking Pro.</p>
+
+        <div class="movie-info-box">
+            <img id="displayPoster" src="" alt="Movie Poster">
+            <div class="movie-text">
+                <h3 id="displayMovieTitle">Tên phim</h3>
+                <p>Rạp: <b id="displayCinema">Tên rạp</b></p>
+                <p>Ngày: <b id="displayDate">Ngày xem</b></p>
+                <p>Suất chiếu: <b id="displayTime">Giờ chiếu</b></p>
+                <p>Ghế: <b id="displaySeats">Danh sách ghế</b></p>
+                <p>Tổng tiền: <b id="displayTotal" style="color: #00ff88;">0 VND</b></p>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn-home">Quay lại trang chính</a>
+        </div>
+        
+        <p id="orderID" style="font-size: 12px; color: #666; margin-top: 20px;">
+            Mã đơn hàng: #MBP-2026-
+        </p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+    window.onload = function() {
+        // Lấy dữ liệu chính xác từ localStorage đã lưu ở confirmBooking
+        const movieTitle = localStorage.getItem("movie");
+        const cinema = localStorage.getItem("cinema");
+        const date = localStorage.getItem("date");
+        const time = localStorage.getItem("time");
+        const seats = localStorage.getItem("seats");
+        const total = localStorage.getItem("total");
+
+        // Hiển thị text
+        document.getElementById("displayMovieTitle").innerText = movieTitle;
+        document.getElementById("displayCinema").innerText = cinema;
+        document.getElementById("displayDate").innerText = date;
+        document.getElementById("displayTime").innerText = time;
+        document.getElementById("displaySeats").innerText = seats;
+        document.getElementById("displayTotal").innerText = total + " VND";
+        
+        // Tạo mã đơn hàng ngẫu nhiên
+        document.getElementById("orderID").innerText += Math.floor(Math.random() * 100000);
+
+        // Logic để hiển thị ĐÚNG poster của phim vừa đặt
+        // Chúng ta cần lấy danh sách phim từ script.js (giả lập hoặc import)
+        const allMovies = [
+            {title: "Project Hail Mary", poster: "images/project hail mary.jpg"},
+            {title: "One Battle After Another", poster: "images/one battle after another.jpg"},
+            {title: "Crime 101", poster: "images/crime 101.jpg"},
+            {title: "Hoppers", poster: "images/hoppers.jpg"},
+            {title: "Zootopia 2", poster: "images/zootopia 2.jpg"},
+            {title: "Avatar Fire And Ash", poster: "images/avatar 3.jpg"},
+            {title: "Scream 7", poster: "images/scream 7.jpg"},
+            {title: "Bấu Vật Trời Cho", poster: "images/bau vat troi cho.jpg"},
+            {title: "Nhà Minh Đi Thôi", poster: "images/nha minh di thoi.jpg"},
+            {title: "The Mortuary Assistant", poster: "images/the mortuary assistant.jpg"}
+        ];
+
+        const movieData = allMovies.find(m => m.title === movieTitle);
+        if (movieData) {
+            document.getElementById("displayPoster").src = movieData.poster;
+        } else {
+            // Nếu không tìm thấy (có thể là phim sắp chiếu), dùng ảnh mặc định
+            document.getElementById("displayPoster").src = "images/website logo.png";
+        }
+        // Hiệu ứng confetti
+        runConfetti();
+    // Định nghĩa hàm bắn pháo hoa
+        function runConfetti() {
+            // Bắn lần 1: Trung tâm, bay cao
+            confetti({
+                particleCount: 150, // Số lượng hạt
+                spread: 70,         // Độ lan tỏa
+                origin: { y: 0.6 }   // Vị trí bắt đầu (0.6 là hơi thấp xuống một chút)
+            });
+
+            // Bắn lần 2: Góc trái, bay chéo sang phải (sau 300ms)
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 }
+                });
+            }, 300);
+
+            // Bắn lần 3: Góc phải, bay chéo sang trái (sau 600ms)
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 }
+                });
+            }, 600);
+        }            
+    }
+</script>        
+</body>
+</html>

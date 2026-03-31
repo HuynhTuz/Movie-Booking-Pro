@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Xác nhận vé</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="images/website logo.png">
+</head>
+
+<body>
+
+<h2 style="text-align:center">Xác nhận đặt vé</h2>
+
+<div class="payment-box">
+
+<p>Phim: <span id="movie"></span></p>
+<p>Ngày xem: <span id="date" style="color: #ff00cc; font-weight: bold;"></span></p> <p>Rạp: <span id="cinema"></span></p>
+<p>Ghế: <span id="seats"></span></p>
+<p>Tổng tiền: <span id="total"></span> VND</p>
+
+<h3>Thông tin người đặt</h3>
+
+<input id="name" placeholder="Họ và tên">
+
+<input id="email" placeholder="Email">
+
+<input id="phone" placeholder="Số điện thoại">
+
+<br><br>
+
+<button class="btn-book" onclick="confirmTicket()">
+Xác nhận đặt vé
+</button>
+
+<button class="btn-book" onclick="cancelTicket()" style="background:red">
+Huỷ vé
+</button>
+
+<p id="msg"></p>
+
+</div>
+<script>
+    // Lấy dữ liệu từ localStorage
+    document.getElementById("movie").innerText = localStorage.getItem("movie");
+    document.getElementById("cinema").innerText = localStorage.getItem("cinema");
+    document.getElementById("time").innerText = localStorage.getItem("time");
+    document.getElementById("seats").innerText = localStorage.getItem("seats");
+    document.getElementById("total").innerText = localStorage.getItem("total");
+    
+    // ... các hàm confirmTicket() giữ nguyên ...
+</script>
+
+<script>
+
+const movie = localStorage.getItem("movie");
+const seats = localStorage.getItem("seats");
+const total = localStorage.getItem("total");
+const date = localStorage.getItem("date");
+const cinema = localStorage.getItem("cinema");
+
+document.getElementById("movie").innerText = movie;
+document.getElementById("seats").innerText = seats;
+document.getElementById("date").innerText = date;
+document.getElementById("total").innerText = total;
+document.getElementById("cinema").innerText = cinema;
+
+function confirmTicket(){
+
+const name = document.getElementById("name").value;
+const email = document.getElementById("email").value;
+const phone = document.getElementById("phone").value;
+
+if(!name || !email || !phone){
+alert("Vui lòng nhập đầy đủ thông tin");
+return;
+}
+
+// Chuyển hướng đến trang thành công thay vì chỉ hiện thông báo
+    window.location.href = "success.html";
+
+}
+
+function cancelTicket(){
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>
